@@ -3,43 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <title>Todo App</title>
+  <script defer src="app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <div class="app">
+  <div class="app" x-data="todoApp" x-init="init()">
     <h1>Todo List</h1>
 
-    <!-- Input -->
     <div class="input-group">
-      <input type="text" placeholder="Add a new task..." />
-      <button>Add</button>
+      <input type="text" x-model.debounce="search" placeholder="Search tasks..." />
+      <input type="text" x-model="newTask" placeholder="Add task...">
+      <button @click="addTask()">Add</button>
     </div>
 
-    <!-- Filters -->
     <div class="filters">
-      <button class="active">All</button>
-      <button>Active</button>
-      <button>Completed</button>
+      <button @click="setCompleted(null)" :class="completed===null ? 'active' : ''" >All</button>
+      <button @click="setCompleted(false)" :class="completed === false ? 'active' : ''" >Active</button>
+      <button @click="setCompleted(true)" :class="completed===true ? 'active' : ''" >Completed</button>
     </div>
 
-    <!-- Task List -->
     <ul class="todo-list">
-      <!-- Example item -->
-      <li class="todo-item">
-        <label>
-          <input type="checkbox">
-          <span>Sample task</span>
-        </label>
-        <button class="delete-btn">✕</button>
-      </li>
+      <template x-for="task in filteredTasks" :key="task.id">
+        <li class="todo-item">
+            <label>
+              <button @click="completeTask(task.id)" 
+                :disabled="task.completed" 
+                :class="task.completed ? 'completed-btn' : 'complete-btn' " 
+                >✓
+              </button>
+              <span x-text="task.title"></span>
+            </label>
+            <button @click="deleteTask(task.id)" class="delete-btn" >x</button>
+        </li>
+      </template>
     </ul>
 
-    <!-- Footer -->
     <div class="footer">
-      <span>0 tasks left</span>
-      <button class="clear-btn">Clear completed</button>
+      <span x-text="filteredTasks.length + ' tasks left'" >0 tasks left</span>
+      <button @click="clearCompletedTasks()" class="clear-btn">Clear completed</button>
     </div>
 
   </div>

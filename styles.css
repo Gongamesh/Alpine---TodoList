@@ -94,9 +94,19 @@ h1 {
   gap: 10px;
 }
 
-.todo-item.completed span {
-  text-decoration: line-through;
-  color: #888;
+.complete-btn {
+  background: transparent;
+  border: none;
+  color: green;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.completed-btn {
+  background: transparent;
+  border: none;
+  color: #4f46e5;
+  font-size: 1rem;
 }
 
 .delete-btn {
